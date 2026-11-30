@@ -36,7 +36,7 @@ public:
   void paintBackground(const csVisOpenGL::Camera &camera) override;
   void paint(const csVisOpenGL::Camera &camera) override;
   void paintTransparent(const csVisOpenGL::Camera &camera) override;
-  void paintQt(const csVisOpenGL::Camera &camera, QPainter &painter);
+  void paintQt(const csVisOpenGL::Camera &camera, QPainter &painter) override;
 
   void setImage(const QImage &img);
   void showPoints(const std::vector<Eigen::Vector2f> &points);

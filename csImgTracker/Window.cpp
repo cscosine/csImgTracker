@@ -42,8 +42,8 @@ constexpr int kDeleteColumn = 4;
 
 Window::Window(QWidget *parent)
     : QMainWindow(parent), ui(new Ui::Window()), vis(std::make_shared<Visualizer>()),
-      m_cameraController(std::make_shared<csVisOpenGL::OrbitCameraController>()), _first(true), _rotated(0),
-      video(std::unique_ptr<cv::VideoCapture>()) {
+      m_cameraController(std::make_shared<csVisOpenGL::OrbitCameraController>()),
+      video(std::unique_ptr<cv::VideoCapture>()), _first(true), _rotated(0) {
   ui->setupUi(this);
 
   // add camera controller before show
