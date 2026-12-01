@@ -144,7 +144,8 @@ cv::Mat image2Mat(const QImage &img, int requiredMatType, MatColorOrder requried
   QImage::Format format = findClosestFormat(img.format());
   QImage image = (format == img.format()) ? img : img.convertToFormat(format);
 
-  MatColorOrder srcOrder;
+  // not set for the single-channel formats (no channel order): read only for 3 or 4 channels
+  MatColorOrder srcOrder = MCO_BGR;
   cv::Mat mat0 = image2Mat_shared(image, &srcOrder);
 
   // Adjust mat channells if needed.
@@ -239,8 +240,8 @@ QImage mat2Image(const cv::Mat &mat, MatColorOrder order, QImage::Format formatH
   if (mat.empty())
     return QImage();
 
-  // Adjust mat channels if needed, and find proper QImage format.
-  QImage::Format format;
+  // Adjust mat channels if needed, and find proper QImage format (1, 3 or 4 channels: the hint otherwise).
+  QImage::Format format = formatHint;
   cv::Mat mat_adjustCn;
   if (mat.channels() == 1) {
     format = formatHint;
