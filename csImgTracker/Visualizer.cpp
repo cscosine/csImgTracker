@@ -27,7 +27,7 @@ void Visualizer::initialize(csVisOpenGL::ShaderFactory &shaderFactory,
     texCoords.col(2) = Eigen::Vector2f(1, 1);
     texCoords.col(3) = Eigen::Vector2f(0, 1);
     // imageRenderer.setTexture(tid, vectCoords, texCoords,
-    // csVisOpenGL::SingleTextureRenderer::TextureInterpolation::Linear);
+    // csVisOpenGL::SingleTextureRenderer::TextureInterpolation::kLinear);
 
     pointsRederer.initialize(shaderFactory, glExtraFunctions);
     pointsRederer.setLineWidth(3);
@@ -93,7 +93,7 @@ void Visualizer::setImage(const QImage &img) {
     texCoords.col(2) = Eigen::Vector2f(1, 1);
     texCoords.col(3) = Eigen::Vector2f(0, 1);
     imageRenderer.setTexture(tid, vectCoords, texCoords,
-                             csVisOpenGL::SingleTextureRenderer::TextureInterpolation::Linear);
+                             csVisOpenGL::SingleTextureRenderer::TextureInterpolation::kLinear);
   } else {
     tid = -1;
     imageRenderer.resetTexture();
