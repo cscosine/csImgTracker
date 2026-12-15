@@ -138,6 +138,24 @@ equivalent.
 | built on macOS 15 | [⬇](https://github.com/cscosine/csImgTracker/releases/download/v0.2.6/csImgTracker-0.2.6-csv1-macos-macos15-arm64-generic-appleclang-default-ninjamulticonfig-app-Release.tar.gz) | [⬇](https://github.com/cscosine/csImgTracker/releases/download/v0.2.6/csImgTracker-0.2.6-csv1-macos-macos15-arm64-generic-appleclang-default-xcode-app-Release.tar.gz) |
 | built on macOS 26 | [⬇](https://github.com/cscosine/csImgTracker/releases/download/v0.2.6/csImgTracker-0.2.6-csv1-macos-macos26-arm64-generic-appleclang-default-ninjamulticonfig-app-Release.tar.gz) | [⬇](https://github.com/cscosine/csImgTracker/releases/download/v0.2.6/csImgTracker-0.2.6-csv1-macos-macos26-arm64-generic-appleclang-default-xcode-app-Release.tar.gz) |
 
+## Building
+
+The recipe, [`csImgTracker_project.py`](csImgTracker_project.py), is written with csorchestrator 1.0; the GitHub workflow
+([`.github/workflows/csImgTracker.yml`](.github/workflows/csImgTracker.yml)) is generated from it.
+
+```bash
+csorchestrator --recipe csImgTracker_project.py describe         # what each step does
+csorchestrator --recipe csImgTracker_project.py run              # the variants of this machine (--variant gcc: one compiler)
+csorchestrator --recipe csImgTracker_project.py run -p smoke     # start the deployment, extracted from its archive
+csorchestrator --recipe csImgTracker_project.py generate github  # the workflow, after a change of the recipe
+```
+
+The libraries come prebuilt from the releases of third_party_base_libs, csfoundation, csqt6 and
+csopencvcpu. A run stops first, with the command to install them, when packages of Ubuntu are missing.
+
+The version is in `pyproject.toml` and, the same, in `CMakeLists.txt`. The tag `v<version>-rc1` builds every variant and
+publishes a pre-release; `v<version>`, on the same commit, publishes the files of the last candidate as the final release.
+
 ## Deployment
 
 The install (`cmake --workflow ...`, or `cmake --build --preset install-...`) also makes a deployment of the
@@ -158,9 +176,9 @@ Starts the application and, after 2 s, checks that every OpenGL view got its Ope
 process ends right after the check (`std::_Exit`, the output flushed), without the usual teardown: nothing is left to
 check, and the teardown can hang with the software OpenGL of Mesa on Windows (its threads, at the unload of its DLL).
 
-CI runs it on the deployment extracted from its archive, with a clean environment (`StepRunDeployment`,
-csorchestrator): on Linux under `xvfb-run` (OpenGL from Mesa), on Windows with the software OpenGL of Mesa installed on
-the runner as `opengl32sw.dll` and `QT_OPENGL=software` (the runners have no GPU; a real machine gets OpenGL from its
+CI runs it on the deployment extracted from its archive, with a clean environment (`.smoke(...)` of the recipe), and
+wants OpenGL 4.1 or later: on Linux under `xvfb-run` (OpenGL from Mesa), on Windows with the software OpenGL of Mesa, put
+next to the program as `opengl32sw.dll`, and `QT_OPENGL=software` (the runners have no GPU; a real machine gets OpenGL from its
 GPU driver). Without OpenGL (e.g. `QT_QPA_PLATFORM=offscreen` alone), csImgTracker has no OpenGL context and crashes.
 
 
@@ -219,7 +237,7 @@ machine, `codesign --force --deep --sign - <deployment>`.
 To build such a Qt: [csqt6](https://github.com/cscosine/csqt6) builds the Qt of the deployments, its README lists the
 source, the modules and the configure options ("Rebuilding Qt"); or use the official Qt installers. To rebuild
 csImgTracker itself against another Qt (or with modified libraries linked into the executable), build it from this
-repository (`./csImgTracker_project.py`).
+repository ([Building](#building)).
 
 ## Code signing
 
