@@ -145,7 +145,7 @@ jobs:
       - name: Install csorchestrator (v1.0.0)
         shell: bash
         run: "python -m pip install 'csorchestrator @ git+https://github.com/cscosine/csorchestrator.git@v1.0.0'"
-      - name: Download packages of third_party_base_libs 0.2.0-rc1, csfoundation 0.5.0-rc2, csqt6 6.12.0-cs.1, csopencvcpu 5.1.0-cpu.7-rc1
+      - name: Download packages of third_party_base_libs 0.2.0-rc2, csfoundation 0.5.0-rc3, csqt6 6.12.0-cs.1, csopencvcpu 5.1.0-cpu.7-rc2
         shell: bash
         env:
           CSORCHESTRATOR_PROVIDERS: |
@@ -153,10 +153,10 @@ jobs:
               "host": "https://github.com/cscosine",
               "avoid": ["generic", "compiler", "compiler-version", "generator"],
               "providers": {
-                "third_party_base_libs": {"version": "0.2.0-rc1", "packages": ["eigen3"]},
-                "csfoundation": {"version": "0.5.0-rc2", "packages": ["csCore", "csVisOpenGL"]},
+                "third_party_base_libs": {"version": "0.2.0-rc2", "packages": ["eigen3"]},
+                "csfoundation": {"version": "0.5.0-rc3", "packages": ["csCore", "csVisOpenGL"]},
                 "csqt6": {"version": "6.12.0-cs.1", "packages": ["qt6"]},
-                "csopencvcpu": {"version": "5.1.0-cpu.7-rc1", "packages": ["opencv"]}
+                "csopencvcpu": {"version": "5.1.0-cpu.7-rc2", "packages": ["opencv"]}
               },
               "variants": {
                 "csv1-linux-ubuntu22.04-x64-generic-gcc-default-ninjamulticonfig": {"system": "linux", "platform": {"host": "linux", "os_version": "ubuntu22.04", "architecture": "x64", "architecture_variant": "generic", "compiler": "gcc", "compiler_version": "default", "generator": "ninjamulticonfig"}, "chosen": {}},
@@ -314,10 +314,10 @@ jobs:
               "project": "csImgTracker",
               "version": "0.2.7",
               "providers": {
-                "third_party_base_libs": "0.2.0-rc1",
-                "csfoundation": "0.5.0-rc2",
+                "third_party_base_libs": "0.2.0-rc2",
+                "csfoundation": "0.5.0-rc3",
                 "csqt6": "6.12.0-cs.1",
-                "csopencvcpu": "5.1.0-cpu.7-rc1"
+                "csopencvcpu": "5.1.0-cpu.7-rc2"
               },
               "packages": {
                 "csImgTracker": {"kind": "binaries", "depends": [], "uses": [{"provider": "third_party_base_libs", "package": "eigen3"}, {"provider": "csfoundation", "package": "csCore"}, {"provider": "csfoundation", "package": "csVisOpenGL"}, {"provider": "csqt6", "package": "qt6"}, {"provider": "csopencvcpu", "package": "opencv"}]}

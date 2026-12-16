@@ -36,10 +36,10 @@ def create_recipe() -> Recipe:
         "csImgTracker", variants=cscmake.default_variants(), git="https://github.com/cscosine", depth=1, version=VERSION
     )
     p.repo("csCMake", ref=CSCMAKE_REF)
-    tpl = p.provider("third_party_base_libs", version="0.2.0-rc1")
-    foundation = p.provider("csfoundation", version="0.5.0-rc2")
+    tpl = p.provider("third_party_base_libs", version="0.2.0-rc2")
+    foundation = p.provider("csfoundation", version="0.5.0-rc3")
     qt = p.provider("csqt6", version="6.12.0-cs.1")
-    cv = p.provider("csopencvcpu", version="5.1.0-cpu.7-rc1")
+    cv = p.provider("csopencvcpu", version="5.1.0-cpu.7-rc2")
 
     # no tests: no coverage nor sanitize
     app = p.self_repo().build(CsCMake(*CONFIGURATIONS, checks=(Check.TIDY,)))
