@@ -260,10 +260,10 @@ jobs:
         run: "ctest --preset test-${{ matrix.variant }}-paranoid"
       - name: Package csImgTracker
         shell: bash
-        run: "csorchestrator-ci package --project csImgTracker --version 0.2.7 --repo csImgTracker --part ${{ matrix.variant }} --configurations debug release relWithDebInfo paranoid --install _csw/install/${{ matrix.variant }}/csImgTracker-1.0 --out _csw/release/${{ matrix.variant }}/csImgTracker"
+        run: "csorchestrator-ci package --project csImgTracker --version 0.2.7 --repo csImgTracker --part ${{ matrix.variant }} --configurations debug release relWithDebInfo paranoid --install _csw/install/${{ matrix.variant }}/csImgTracker --out _csw/release/${{ matrix.variant }}/csImgTracker"
       - name: Archive deployment app
         shell: bash
-        run: "csorchestrator-ci deployment --project csImgTracker --version 0.2.7 --repo csImgTracker --name app --part ${{ matrix.variant }} --configurations debug release relWithDebInfo paranoid --build _csw/build/${{ matrix.variant }}/csImgTracker-1.0 --out _csw/release/${{ matrix.variant }}/deployments/app"
+        run: "csorchestrator-ci deployment --project csImgTracker --version 0.2.7 --repo csImgTracker --name app --part ${{ matrix.variant }} --configurations debug release relWithDebInfo paranoid --build _csw/build/${{ matrix.variant }}/csImgTracker --out _csw/release/${{ matrix.variant }}/deployments/app"
       - name: Write variant manifest
         shell: bash
         run: "csorchestrator-ci record --where github --project csImgTracker --version 0.2.7 --variant ${{ matrix.variant }} --folder _csw/release/${{ matrix.variant }} --every-deployment --deploy _csw/deploy/${{ matrix.variant }} --cscmake v1.4.0-rc3 --source csCMake v1.4.0-rc3 _csw/src/csCMake --project-source csImgTracker ."
@@ -287,7 +287,7 @@ jobs:
         if: "${{ matrix.quality }}"
         id: quality
         shell: bash
-        run: "csorchestrator-ci quality --repo csImgTracker --variant ${{ matrix.variant }} --source . --build _csw/build/${{ matrix.variant }}/csImgTracker-1.0 --checks tidy --clang-tidy 20.1.0"
+        run: "csorchestrator-ci quality --repo csImgTracker --variant ${{ matrix.variant }} --source . --build _csw/build/${{ matrix.variant }}/csImgTracker --checks tidy --clang-tidy 20.1.0"
   release:
     name: Assemble release
     needs:
