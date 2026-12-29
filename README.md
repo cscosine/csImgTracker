@@ -83,7 +83,7 @@ The recipe, [`csImgTracker_project.py`](csImgTracker_project.py), is written wit
 
 ```bash
 csorchestrator --recipe csImgTracker_project.py describe         # what each step does
-csorchestrator --recipe csImgTracker_project.py run              # the variants of this machine (--variant gcc: one compiler)
+csorchestrator --recipe csImgTracker_project.py run              # the variants of this machine (--compiler gcc: one compiler)
 csorchestrator --recipe csImgTracker_project.py run -p smoke     # start the deployment, extracted from its archive
 csorchestrator --recipe csImgTracker_project.py generate github  # the workflow, after a change of the recipe
 ```
