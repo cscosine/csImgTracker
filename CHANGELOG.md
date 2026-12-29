@@ -5,7 +5,10 @@ this repository.
 
 ## v0.1.1 (unreleased)
 
-The same application: only its release procedure changed (csorchestrator 1.0.1).
+- Windows: the package extracts with the Explorer (the name of a licence file was too long).
+- The licence notices give the version of zstd shipped, 1.6.0.
+
+The application itself is the same.
 
 ## v0.1.0 (2026-12-28)
 
