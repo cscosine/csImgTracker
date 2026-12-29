@@ -324,7 +324,7 @@ Copyright (c) 2013-2014 The Khronos Group Inc.
 
 ## Pcre2 10.48
 
-- License: LicenseRef-BSD-3-Clause-with-PCRE2-Binary-Like-Packages-Exception
+- License: LicenseRef-BSD-3-Clause-with-PCRE2-Binary-Like-Packages-Exception (text: `texts/LicenseRef-BSD-3-Clause-PCRE2.txt`)
 - In: Qt (bundled); platforms: macos, windows
 
 ```text

@@ -12,7 +12,7 @@ holds their notices and license texts (`texts/`); the About dialog of the applic
 | [libassert](https://github.com/jeremy-rifkin/libassert) | 2.2.1 | MIT | in the executable | `libassert-LICENSE.txt` |
 | [cpptrace](https://github.com/jeremy-rifkin/cpptrace) | 1.0.4 | MIT | in the executable | `cpptrace-LICENSE.txt` |
 | [libdwarf](https://github.com/davea42/libdwarf-code) (Linux, macOS) | 2.1.0 | LGPL-2.1-only | in the executable (with cpptrace) | `libdwarf-COPYING.txt`, `libdwarf-LIBDWARFCOPYRIGHT.txt`, `texts/LGPL-2.1-only.txt` |
-| [zstd](https://github.com/facebook/zstd) (Linux, macOS) | 1.5.7 | BSD-3-Clause | in the executable (with libdwarf) | `zstd-LICENSE.txt` |
+| [zstd](https://github.com/facebook/zstd) (Linux, macOS) | 1.6.0 | BSD-3-Clause | in the executable (with libdwarf) | `zstd-LICENSE.txt` |
 | [Eigen](https://eigen.tuxfamily.org) | 5.0.1 | MPL-2.0 | in the executable (header-only) | `texts/MPL-2.0.txt` |
 | [csfoundation](https://github.com/cscosine/csfoundation): csCore, csVisOpenGL | 0.1.0 | MIT | in the executable | `csfoundation-LICENSE.txt` |
 | Visual C++ runtime (Windows) | MSVC | Microsoft Visual Studio redistribution terms | shared libraries | — |

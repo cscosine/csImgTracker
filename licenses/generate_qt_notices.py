@@ -10,7 +10,8 @@ macOS, the system ones on Linux):
 
 Kept: the attributions of the Qt modules shipped (SHIPPED_MODULES) and of the platform, style and Wayland plugins
 (SHIPPED_PLUGINS), and the libraries Qt bundles (Bundled*). It also writes the texts of the LicenseRef-* licenses (in
-the SBOM) to texts/, and prints the SPDX license identifiers used, whose texts go to texts/<id>.txt.
+the SBOM) to texts/, and prints the SPDX license identifiers used, whose texts go to texts/<id>.txt (a shorter name
+for those in TEXT_NAMES).
 """
 
 import re
@@ -32,6 +33,12 @@ SHIPPED_MODULES = {
 # the plugins the deployments ship: platform integrations, styles, Wayland shells and decorations
 SHIPPED_PLUGINS = re.compile(r"^Q(Xcb|Wayland|Windows|ModernWindows|Cocoa|MacStyle|Offscreen)\w*Plugin$")
 NOT_SHIPPED_PLUGINS = re.compile(r"Direct2D|FullScreenShell|IviShell")
+
+# the file name (without .txt) of the texts whose identifier is too long: the Explorer of Windows does not extract a
+# path over 260 characters, and the name of the deployment is in it twice (the folder it makes, the one in the zip)
+TEXT_NAMES = {
+    "LicenseRef-BSD-3-Clause-with-PCRE2-Binary-Like-Packages-Exception": "LicenseRef-BSD-3-Clause-PCRE2",
+}
 
 
 @dataclass
@@ -108,11 +115,13 @@ def main(argv: list[str]) -> int:
     ]
     for c in sorted(components.values(), key=lambda c: (c.name.lower(), c.version)):
         ids |= license_ids(c.license)
+        renamed = [f"`texts/{TEXT_NAMES[i]}.txt`" for i in sorted(license_ids(c.license)) if i in TEXT_NAMES]
+        text_files = f" (text: {', '.join(renamed)})" if renamed else ""
         where = "all" if c.platforms == all_platforms else ", ".join(sorted(c.platforms))
         out += [
             f"## {c.name} {c.version}",
             "",
-            f"- License: {c.license}",
+            f"- License: {c.license}{text_files}",
             f"- In: {', '.join(sorted(c.used_by))}; platforms: {where}",
             "",
             "```text",
@@ -124,7 +133,7 @@ def main(argv: list[str]) -> int:
     texts.mkdir(exist_ok=True)
     for lic_id in sorted(i for i in ids if i.startswith("LicenseRef-")):
         if lic_id in extracted:
-            (texts / f"{lic_id}.txt").write_text(extracted[lic_id] + "\n", encoding="utf-8")
+            (texts / f"{TEXT_NAMES.get(lic_id, lic_id)}.txt").write_text(extracted[lic_id] + "\n", encoding="utf-8")
     Path(__file__).resolve().with_name("Qt-third-party-notices.md").write_text("\n".join(out), encoding="utf-8")
     print("license identifiers:", " ".join(sorted(ids)))
     return 0
